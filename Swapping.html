@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shivam</title>
+</head>
+<body>
+    <h1>Swapping of two numbers</h1>
+    Enter the first value: 
+    <input type="text" id="n">
+    <br> <br>
+    Enter the Second value: 
+    <input type="text" id="m">
+    <br> <br>
+    <button value="Submit" onclick="Check()"> Submit</button>
+    <h2 id="msg"></h2>
+    <script>
+        function Check()
+        {
+          let a=Number(document.getElementById('n').value)
+          let b=Number(document.getElementById('m').value)
+          let temp=a
+          a=b
+          b=temp
+          document.getElementById('msg').innerHTML="After Swapping of two number a="+a+" and b= "+b
+        }
+       
+        
+    </script>
+</body>
+</html>

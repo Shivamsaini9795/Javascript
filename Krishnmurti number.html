@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h3>Check Krishnmurti Number</h3>
+    <script>
+        // let n=parseInt(prompt("Enter the number"));
+        function isKrishnamurthyNumber(n) {
+    let sum = 0;
+    let temp = n;
+    
+    while (temp > 0) {
+        let digit = temp % 10;
+        let factorial = calculateFactorial(digit);
+        sum += factorial;
+        temp = Math.floor(temp / 10);
+    }
+    
+    return sum === n;
+}
+
+function calculateFactorial(n) {
+    let factorial = 1;
+    for (let i = 1; i <= n; i++) {
+        factorial *= i;
+    }
+    return factorial;
+}
+
+let number = prompt("Enter a number:");
+if (isKrishnamurthyNumber(number)) {
+    console.log(number + " is a Krishnamurthy number.");
+} else {
+    console.log(number + " is not a Krishnamurthy number.");
+}
+
+
+    </script>
+</body>
+</html>

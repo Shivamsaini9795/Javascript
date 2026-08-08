@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h3>Find grade of marks </h3>
+    <script>
+        let marks=parseFloat(prompt("Enter the marks"));
+        if((marks>=70)&&(marks<=100))
+    {
+        document.write("First Division");
+    }
+    else if((marks>=50)&&(marks<70))
+    {
+        document.write("Second Division");
+    }
+    else if((marks>=33)&&(marks<50))
+    {
+        document.write("Third Division");
+    }
+    else if(marks>100)
+    {
+        document.write("Invalid number ");
+    }
+    else
+    {
+        document.write("Failed");
+    }
+
+    </script>
+</body>
+</html>
