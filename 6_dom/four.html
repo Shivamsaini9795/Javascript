@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code with Shivam S</title>
+</head>
+<body style="background-color: lightblue;">
+    <ul class="languages">
+        <li>HTML</li>
+    </ul>
+</body>
+<script>
+    function addLanguage(langName) {
+        const li = document.createElement('li');
+        li.innerHTML = `${langName}`
+        document.querySelector('.languages').
+        appendChild(li)
+        
+    }
+    addLanguage("CSS");
+    addLanguage("JavaScript"); 
+
+    function addOptLanguage(langName){
+        const li = document.createElement('li');
+        li.appendChild(document.createTextNode(langName));
+        document.querySelector('.languages').appendChild(li);
+    }
+    addOptLanguage("Java");
+
+    //Edit
+   const SecondLang= document.querySelector("li:nth-child(2)")
+   console.log(SecondLang);
+   //SecondLang.innerHTML = "CSS5";
+  const newLi = document.createElement("li")
+  newLi.textContent = "Spring Boot";
+  SecondLang.replaceWith(newLi);
+
+  //Edit
+  const firstLang = document.querySelector("li:first-child")
+  firstLang.outerHTML = "<li>Node JS</li>";
+
+  //Remove
+  const LastLang = document.querySelector("li:last-child")
+  LastLang.remove();
+</script>
+</html>

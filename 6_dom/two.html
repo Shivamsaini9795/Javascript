@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dom With Shivam</title>
+</head>
+<body style="background:radial-gradient(circle, rgba(238,174,202,1) 0%, rgba(148,187,233,1) 100%); Margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; height: 100vh;">
+    <div class="parents" style="border: 20px solid black ;width: 300px; height: 400px; display: flex; flex-direction: column; justify-content: space-around; align-items: center;border-radius: 20px; background-color: rgb(255, 255, 255);">
+        <div class="day">Sunday</div>
+        <div class="day">Monday</div>
+        <div class="day">Tuesday</div>
+        <div class="day">Wednesday</div>
+        <div class="day">Thursday</div>
+        <div class="day">Friday</div>
+        <div class="day">Saturday</div>
+    </div>
+</body>
+<script>
+    const parentsDiv = document.querySelector(".parents");
+    // console.log(parentsDiv);
+    // console.log(parentsDiv.children[6].innerHTML);
+
+    // for(let i=0;i<parentsDiv.children.length;i++){
+    //     console.log(parentsDiv.children[i].innerHTML);
+    // }
+    parentsDiv.children[0].style.color = "red";
+    // console.log(parentsDiv.firstElementChild);
+    // console.log(parentsDiv.lastElementChild);
+
+   const day1 = document.querySelector(".day");
+   console.log(day1.innerHTML);
+   console.log(day1.parentElement);
+   console.log(day1.nextElementSibling);
+
+   console.log("Nodes: ", parentsDiv.childNodes);
+
+</script>
+</html>
