@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container {
+            background-color: white;
+            border: 1px solid black;
+            width: 300px;
+            height: 500px;
+            margin: 60px auto;
+            padding: 30px 40px;
+            box-sizing: border-box;
+            border-radius: 20px;
+
+            text-align: center;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-left: 0px;
+
+        }
+
+        .label {
+            font-weight: bold;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #weight-guide {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body style="background:radial-gradient(circle, rgb(218, 64, 131) 0%, rgba(148,187,233,1) 100%)">
+    <div class="container">
+        <h2 style="text-align: center;">BMI Calculator</h2>
+        <form>
+            <div></div>
+            <label for="weight">Weight (kg):</label>
+            <input type="float" id="weight" name="weight" required> <br>
+
+            <label for="height">Height (cm):</label>
+            <input type="float" id="height" name="height" required> <br> <br>
+
+            <button type="submit" class="buttons">Calculate BMI</button> <br>
+            <div id="result"></div>
+            <div id="weight-guide">
+                <h3>BMI Weight Guide</h3>
+                <p>Underweight: BMI less than 18.5</p>
+                <p>Normal weight: BMI 18.5–24.9</p>
+                <p>Overweight: BMI 25–29.9</p>
+            </div>
+        </form>
+    </div>
+    <script>
+        const form = document.querySelector('form');
+        const resultDiv = document.getElementById('result');
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseFloat(document.getElementById('height').value);
+
+            if (isNaN(weight) || isNaN(height) || height <= 0) {
+                resultDiv.textContent = 'Please enter valid weight and height.';
+                return;
+            }
+
+            const bmi = weight / ((height / 100) * (height / 100));
+            resultDiv.textContent = `Your BMI is ${bmi.toFixed(2)}.`;
+
+            if (bmi < 18.5) {
+              resultDiv.textContent += ' You are underweight.';
+            } else if (bmi >= 18.5 && bmi < 25) {
+                resultDiv.textContent += ' You have a normal weight.';
+            } else if (bmi >= 25 && bmi < 30) {
+                resultDiv.textContent += ' You are overweight.';
+            } else {
+                resultDiv.textContent += ' You are obese.';
+            }
+        });
+    </script>
+</body>
+
+</html>
